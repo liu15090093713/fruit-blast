@@ -1,0 +1,240 @@
+/* 水果大碰撞 — 卡通风样式 */
+:root {
+  --bg1: #fff7ed;
+  --bg2: #dff1ff;
+  --ink: #4a3b34;
+  --ink-soft: #9a8b83;
+  --accent: #ff6b6b;
+  --accent-2: #4ecdc4;
+  --card: #ffffff;
+  --shadow: 0 18px 40px rgba(120, 90, 80, 0.16);
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1000px 520px at 12% -10%, #ffe8d6 0%, transparent 60%),
+    radial-gradient(900px 520px at 100% 12%, #d6f7e8 0%, transparent 55%),
+    linear-gradient(165deg, var(--bg1) 0%, var(--bg2) 100%);
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 18px 14px 28px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- 顶部 ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+
+.brand-emoji {
+  font-size: 34px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-5px) rotate(5deg); }
+}
+
+.brand-text h1 {
+  font-size: 22px;
+  letter-spacing: 1px;
+  line-height: 1.15;
+}
+
+.brand-text p {
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.4px;
+}
+
+.stats { display: flex; align-items: center; gap: 8px; }
+
+.chip {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 7px 13px;
+  box-shadow: 0 8px 18px rgba(120, 90, 80, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 66px;
+}
+
+.chip-label {
+  font-size: 10px;
+  color: var(--ink-soft);
+  letter-spacing: 1.5px;
+}
+
+.chip-value {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.15;
+}
+
+.chip-best .chip-value { color: var(--accent-2); }
+
+.icon-btn {
+  border: none;
+  background: var(--card);
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(120, 90, 80, 0.12);
+  transition: transform 0.15s ease;
+}
+
+.icon-btn:hover { transform: translateY(-2px) scale(1.05); }
+
+/* ---------- 舞台 ---------- */
+.stage {
+  position: relative;
+  width: 100%;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 720;
+  border-radius: 16px;
+  background: #fffdf7;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* ---------- 结算浮层 ---------- */
+.overlay {
+  position: absolute;
+  inset: 12px;
+  border-radius: 16px;
+  background: rgba(74, 59, 52, 0.42);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.overlay.show { opacity: 1; pointer-events: auto; }
+
+.overlay-card {
+  background: #fffdf7;
+  border-radius: 24px;
+  padding: 26px 30px 22px;
+  text-align: center;
+  width: min(300px, 82%);
+  box-shadow: 0 24px 50px rgba(60, 40, 35, 0.28);
+  transform: translateY(14px) scale(0.96);
+  transition: transform 0.28s ease;
+}
+
+.overlay.show .overlay-card { transform: translateY(0) scale(1); }
+
+.overlay-emoji { font-size: 46px; margin-bottom: 4px; }
+
+.overlay-card h2 {
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.overlay-score, .overlay-best {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 4px 0;
+}
+
+.overlay-score strong { color: var(--accent); font-size: 22px; }
+.overlay-best strong { color: var(--accent-2); font-size: 18px; }
+
+.big-btn {
+  margin-top: 14px;
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 18px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff8a5c, #ff5f7e);
+  box-shadow: 0 12px 22px rgba(255, 95, 126, 0.38);
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.big-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.big-btn:active { transform: translateY(1px) scale(0.98); }
+
+.overlay-hint {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* ---------- 操作说明 ---------- */
+.howto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+}
+
+.howto-item {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px dashed rgba(150, 120, 110, 0.28);
+  border-radius: 14px;
+  padding: 9px 12px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.howto-item span { font-size: 15px; }
+
+.foot {
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.6px;
+}
+
+@media (max-width: 420px) {
+  .brand-text h1 { font-size: 19px; }
+  .chip { min-width: 58px; padding: 6px 10px; }
+  .chip-value { font-size: 18px; }
+}

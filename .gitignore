@@ -1,0 +1,12 @@
+# 系统文件
+Thumbs.db
+.DS_Store
+
+# 依赖 / 构建产物（本项目零依赖，仅防御性忽略）
+node_modules/
+dist/
+*.log
+
+# 编辑器
+.vscode/
+.idea/

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>水果大碰撞 · Fruit Blast</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-emoji">🍉</span>
+        <div class="brand-text">
+          <h1>水果大碰撞</h1>
+          <p>daxigua × 鱼了个鱼 · 卡通合成小游戏</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="chip">
+          <span class="chip-label">得分</span>
+          <span class="chip-value" id="score">0</span>
+        </div>
+        <div class="chip chip-best">
+          <span class="chip-label">最高</span>
+          <span class="chip-value" id="best">0</span>
+        </div>
+        <button class="icon-btn" id="muteBtn" title="音效开关" aria-label="音效开关">🔊</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="game" width="480" height="720" aria-label="水果碰撞游戏画布"></canvas>
+
+      <div class="overlay" id="overlay">
+        <div class="overlay-card">
+          <div class="overlay-emoji">🍒</div>
+          <h2 id="overlayTitle">游戏结束</h2>
+          <p class="overlay-score">本局得分 <strong id="finalScore">0</strong></p>
+          <p class="overlay-best">历史最高 <strong id="finalBest">0</strong></p>
+          <button class="big-btn" id="restartBtn">再来一次</button>
+          <p class="overlay-hint">空格 / 点击 重新开始</p>
+        </div>
+      </div>
+    </main>
+
+    <section class="howto">
+      <div class="howto-item"><span>🖱️</span> 移动鼠标瞄准，点击掉落水果</div>
+      <div class="howto-item"><span>📱</span> 手机滑动瞄准，松手掉落</div>
+      <div class="howto-item"><span>⌨️</span> ← → 移动 · 空格掉落 · R 重开</div>
+      <div class="howto-item"><span>✨</span> 相同水果碰撞会合成更大水果，连击加倍得分</div>
+    </section>
+
+    <footer class="foot">
+      纯原生 HTML5 Canvas · 零依赖 · 物理碰撞 + 合成消除
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
