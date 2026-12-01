@@ -1,7 +1,11 @@
 # 🍉 水果大碰撞 · Fruit Blast
 
-> 把「合成大西瓜」的物理合成玩法 与 「鱼了个鱼」的卡通视觉/连击消除感，合成为一个网页小游戏。
-> 纯原生 HTML5 Canvas，零依赖，打开即玩。
+**合成大西瓜玩法 × 鱼了个鱼卡通画风** 的网页小游戏。
+A cute cartoon fruit-merge game — drop, collide, combine: physics-based *Suika Game* with Q-version fruit characters.
+
+> 纯原生 HTML5 Canvas，零依赖，打开即玩。适合前端练手、二次魔改、课程演示。
+
+**关键词**：HTML5 小游戏 · Canvas 游戏 · 合成大西瓜 · 水果合成消除 · JavaScript 物理引擎 · 卡通画风 · 休闲益智 · 前端练手项目 · vanilla JS game
 
 ## 🎮 玩法
 
