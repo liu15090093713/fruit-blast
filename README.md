@@ -7,6 +7,8 @@ A cute cartoon fruit-merge game — drop, collide, combine: physics-based *Suika
 
 **关键词**：HTML5 小游戏 · Canvas 游戏 · 合成大西瓜 · 水果合成消除 · JavaScript 物理引擎 · 卡通画风 · 休闲益智 · 前端练手项目 · vanilla JS game
 
+![游戏截图：卡通水果合成画面](./docs/screenshot.png)
+
 ## 🎮 玩法
 
 瞄准并掉落水果，**相同水果碰撞会合成更大的水果**；3 秒内连续合成触发**连击加分**。
@@ -55,7 +57,9 @@ game1/
 ├── index.html      # 页面结构与结算面板
 ├── style.css       # 卡通 UI 样式（配色 / 布局 / 动效）
 ├── game.js         # 游戏核心：物理引擎、合成规则、渲染、音效、交互
-└── smoke-test.js   # 无头冒烟测试（Node + DOM 桩）
+├── smoke-test.js   # 无头冒烟测试（Node + DOM 桩）
+└── docs/
+    └── screenshot.png  # 游戏画面截图
 ```
 
 ## 🧪 测试
